@@ -38,7 +38,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/assets/visitor-stats
+          # 上游 .gitignore 忽略了 docs/；这些统计文件已被跟踪，需强制暂存才能更新
+          git add -f docs/assets/visitor-stats
           if git diff --cached --quiet; then
             echo "访客数据没有变化，无需提交。"
             exit 0
